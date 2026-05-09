@@ -269,19 +269,28 @@
     /* ── EXPERIENCE ── */
     #experience { position:relative; padding:7rem 0; overflow:hidden; }
     .exp-bg { position:absolute; bottom:0; left:33%; width:280px; height:280px; background:rgba(14,165,233,.05); border-radius:50%; filter:blur(100px); pointer-events:none; }
-    .exp-wrap { max-width:740px; margin:0 auto; position:relative; }
-    .exp-wrap::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,rgba(14,165,233,.5),rgba(14,165,233,.12),transparent); transform:translateX(-50%); }
-    .exp-item { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-bottom:3rem; }
+    /* Left-aligned single timeline */
+    .exp-wrap { max-width:680px; margin:0 auto; position:relative; }
+    /* Vertical line: centered at 8px from left (half of 16px dot) */
+    .exp-wrap::before {
+      content:''; position:absolute; left:7px; top:0; bottom:0; width:2px;
+      background:linear-gradient(to bottom,var(--primary),rgba(14,165,233,.3),transparent);
+      border-radius:999px;
+    }
+    /* exp-item padding makes room for the 16px dot + gap */
+    .exp-item { position:relative; padding-left:3rem; margin-bottom:2.5rem; }
     .exp-item:last-child { margin-bottom:0; }
-    .exp-spacer { position:relative; }
-    .exp-dot { position:absolute; top:2.5rem; width:16px; height:16px; border-radius:50%; background:var(--primary); border:3px solid var(--bg); box-shadow:0 0 16px var(--primary); }
-    .exp-item:nth-child(odd)  .exp-dot { right:-1.5rem; transform:translateX(50%); }
-    .exp-item:nth-child(even) .exp-dot { left:-1.5rem; transform:translateX(-50%); }
-    .exp-item:nth-child(even) .exp-card-col { order:-1; }
+    /* Dot left:0 = left edge of exp-item padding box = 0 from exp-wrap left; center = 8px = line center */
+    .exp-dot {
+      position:absolute; left:0; top:1.75rem;
+      width:16px; height:16px; border-radius:50%;
+      background:var(--primary); border:3px solid var(--bg);
+      box-shadow:0 0 16px var(--primary);
+    }
     .exp-card { border-radius:1rem; padding:1.75rem; transition:border-color .4s,box-shadow .4s; }
     .exp-card:hover { border-color:rgba(14,165,233,.4); box-shadow:0 0 40px rgba(14,165,233,.06); }
     .exp-head { display:flex; align-items:center; gap:.75rem; margin-bottom:.75rem; }
-    .exp-ico { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:.5rem; background:rgba(14,165,233,.1); border:1px solid rgba(14,165,233,.2); }
+    .exp-ico { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:.5rem; background:rgba(14,165,233,.1); border:1px solid rgba(14,165,233,.2); flex-shrink:0; }
     .exp-ico svg { width:16px; height:16px; color:var(--primary); }
     .exp-co { font-size:1.075rem; font-weight:700; transition:color .2s; }
     .exp-card:hover .exp-co { color:var(--primary); }
@@ -553,28 +562,39 @@
       <h2 class="section-title">Experience</h2>
     </div>
     <div class="exp-wrap">
-      <div class="exp-item">
-        <div class="exp-card-col reveal-left">
-          <div class="exp-card glass">
-            <div class="exp-head"><div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3 class="exp-co">PT Nipsea Paint</h3></div>
-            <div class="exp-per"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2021 – 2026</div>
-            <p class="exp-desc">Started from machine internship responsibilities and evolved into a trusted color consultant helping hundreds of customers discover personalized and aesthetic home color solutions.</p>
-            <div class="exp-tags"><span class="etag">Color Consulting</span><span class="etag">Customer Experience</span><span class="etag">Product Knowledge</span></div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card glass">
+          <div class="exp-head">
+            <div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+            <h3 class="exp-co">PT Nipsea Paint</h3>
           </div>
-        </div>
-        <div class="exp-spacer"><div class="exp-dot"></div></div>
-      </div>
-      <div class="exp-item">
-        <div class="exp-spacer"><div class="exp-dot"></div></div>
-        <div class="exp-card-col reveal-right">
-          <div class="exp-card glass">
-            <div class="exp-head"><div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3 class="exp-co">PT Regarsport</h3></div>
-            <div class="exp-per"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2020 – 2022</div>
-            <p class="exp-desc">Handled precision-based layout and production pattern design with strong attention to detail for large-scale garment manufacturing workflows.</p>
-            <div class="exp-tags"><span class="etag">Pattern Design</span><span class="etag">Layout Systems</span><span class="etag">Quality Control</span></div>
+          <div class="exp-per">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2021 – 2026
           </div>
+          <p class="exp-desc">Started from machine internship responsibilities and evolved into a trusted color consultant helping hundreds of customers discover personalized and aesthetic home color solutions.</p>
+          <div class="exp-tags"><span class="etag">Color Consulting</span><span class="etag">Customer Experience</span><span class="etag">Product Knowledge</span></div>
         </div>
       </div>
+
+      <div class="exp-item reveal" style="transition-delay:.15s">
+        <div class="exp-dot"></div>
+        <div class="exp-card glass">
+          <div class="exp-head">
+            <div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+            <h3 class="exp-co">PT Regarsport</h3>
+          </div>
+          <div class="exp-per">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2020 – 2022
+          </div>
+          <p class="exp-desc">Handled precision-based layout and production pattern design with strong attention to detail for large-scale garment manufacturing workflows.</p>
+          <div class="exp-tags"><span class="etag">Pattern Design</span><span class="etag">Layout Systems</span><span class="etag">Quality Control</span></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
