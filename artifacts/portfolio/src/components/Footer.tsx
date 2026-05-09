@@ -2,10 +2,10 @@ import { SiWhatsapp } from "react-icons/si";
 import { Mail, Linkedin, Github } from "lucide-react";
 
 const socials = [
-  { icon: Mail, href: "mailto:agungdwiprastyo@email.com", label: "Email" },
-  { icon: SiWhatsapp, href: "https://wa.me/62", label: "WhatsApp" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Github, href: "https://github.com", label: "GitHub" },
+  { icon: Mail, href: "mailto:Agungdwiprastya877@gmail.com", label: "Email" },
+  { icon: SiWhatsapp, href: "https://wa.link/urtz3v", label: "WhatsApp" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/agung-dwi-prastya-427478270", label: "LinkedIn" },
+  { icon: Github, href: "https://github.com/AgungDwiPrastya", label: "GitHub" },
 ];
 
 const navLinks = [
@@ -55,7 +55,7 @@ export default function Footer() {
                   target={s.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="p-2.5 rounded-full border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all duration-200"
+                  className="p-2.5 rounded-full border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all duration-200 hover:shadow-[0_0_16px_hsl(var(--primary)/0.3)]"
                 >
                   <Icon size={16} />
                 </a>
