@@ -1,24 +1,706 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Agung Dwi Prastyo — Portfolio</title>
-    <meta name="description" content="Agung Dwi Prastyo — Portfolio — built on Replit. Update this description to reflect the app." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Agung Dwi Prastyo — Portfolio" />
-    <meta property="og:description" content="Agung Dwi Prastyo — Portfolio — built on Replit. Update this description to reflect the app." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Agung Dwi Prastyo — Portfolio" />
-    <meta name="twitter:description" content="Agung Dwi Prastyo — Portfolio — built on Replit. Update this description to reflect the app." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agung Dwi Prastyo — Portfolio</title>
+  <meta name="description" content="Informatics Engineering graduate combining analytical thinking, system logic, and visual creativity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #030d1a;
+      --bg2:     #060f20;
+      --primary: #0ea5e9;
+      --cyan:    #22d3ee;
+      --fg:      #f0f9ff;
+      --muted:   #94a3b8;
+      --border:  #1a3150;
+      --card:    rgba(6,15,32,0.8);
+      --radius:  16px;
+      --sans:    'Outfit', sans-serif;
+      --mono:    'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(14,165,233,.25); color: var(--primary); }
+
+    /* noise overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .025; pointer-events: none; mix-blend-mode: overlay;
+    }
+
+    /* ── UTILS ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(26,49,80,.6);
+    }
+    .section-label {
+      display: block;
+      font-family: var(--mono); font-size: .7rem;
+      color: var(--primary); letter-spacing: .3em; text-transform: uppercase;
+    }
+    .section-title {
+      margin-top: .75rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
+    }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+
+    /* ── KEYFRAMES ── */
+    @keyframes pulse     { 0%,100%{opacity:1} 50%{opacity:.4} }
+    @keyframes float     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+    @keyframes floatBadge{ 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+    @keyframes spin      { to{transform:rotate(360deg)} }
+    @keyframes spinRev   { to{transform:rotate(-360deg)} }
+    @keyframes shimmer   { 0%{background-position:0 50%} 50%{background-position:100% 50%} 100%{background-position:0 50%} }
+    @keyframes fadeUp    { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes blurSlide { from{opacity:0;filter:blur(12px);transform:translateX(-48px)} to{opacity:1;filter:blur(0);transform:translateX(0)} }
+    @keyframes scaleIn   { from{opacity:0;transform:scale(.85);filter:blur(16px)} to{opacity:1;transform:scale(1);filter:blur(0)} }
+    @keyframes scrollPulse{0%{transform:scaleY(0);opacity:1} 100%{transform:scaleY(1) translateY(8px);opacity:0} }
+    @keyframes orbGlow   { 0%,100%{opacity:.12} 50%{opacity:.28} }
+    @keyframes dotFloat  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* scroll reveal */
+    .reveal       { opacity:0; transform:translateY(32px);  transition:opacity .7s ease,transform .7s ease; }
+    .reveal-left  { opacity:0; transform:translateX(-40px); transition:opacity .8s ease,transform .8s ease; }
+    .reveal-right { opacity:0; transform:translateX(40px);  transition:opacity .8s ease,transform .8s ease; }
+    .reveal.on, .reveal-left.on, .reveal-right.on { opacity:1; transform:none; }
+
+    /* ── NAVBAR ── */
+    #nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      transition: background .3s, border-color .3s, padding .3s;
+      padding: .75rem 0;
+    }
+    #nav.scrolled {
+      background: rgba(3,13,26,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+    }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:72px; }
+    .nav-logo {
+      display:flex; align-items:center; gap:.5rem;
+      font-family:var(--mono); font-size:1.4rem; font-weight:700; color:var(--primary);
+      text-decoration:none; letter-spacing:-.04em;
+    }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; flex-shrink:0; }
+    .nav-links { display:flex; align-items:center; gap:2.25rem; list-style:none; }
+    .nav-links a {
+      font-size:.875rem; font-weight:500; color:var(--muted);
+      text-decoration:none; position:relative; transition:color .2s;
+    }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--primary); border-radius:999px; transition:width .3s; }
+    .nav-links a:hover { color:var(--primary); }
+    .nav-links a:hover::after { width:100%; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; background:none; border:none; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--fg); border-radius:2px; transition:all .3s; }
+    #mob-menu {
+      display:none; position:fixed; inset:0; z-index:200;
+      background:rgba(3,13,26,.97); backdrop-filter:blur(20px);
+      flex-direction:column; align-items:center; justify-content:center; gap:2.5rem;
+    }
+    #mob-menu.open { display:flex; }
+    #mob-menu a { font-size:2rem; font-weight:700; color:var(--fg); text-decoration:none; transition:color .2s; }
+    #mob-menu a:hover { color:var(--primary); }
+    .mob-close { position:absolute; top:1.5rem; right:1.5rem; background:none; border:none; cursor:pointer; color:var(--fg); font-size:2.5rem; line-height:1; transition:color .2s; }
+    .mob-close:hover { color:var(--primary); }
+
+    /* ── HERO ── */
+    #hero { position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding-top:5rem; overflow:hidden; }
+    .orb { position:absolute; border-radius:50%; pointer-events:none; }
+    .orb1 { top:25%; left:12%; width:520px; height:520px; background:rgba(14,165,233,.12); filter:blur(130px); animation:orbGlow 6s ease-in-out infinite; }
+    .orb2 { bottom:20%; right:12%; width:420px; height:420px; background:rgba(34,211,238,.08); filter:blur(110px); animation:orbGlow 8s ease-in-out infinite reverse; }
+    .orb3 { top:0; right:0; width:300px; height:300px; background:rgba(14,165,233,.05); filter:blur(80px); }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; position:relative; z-index:1; width:100%; }
+    /* identity pill */
+    .pill {
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.3rem .875rem; border-radius:999px;
+      border:1px solid rgba(14,165,233,.3); background:rgba(14,165,233,.08);
+      font-family:var(--mono); font-size:.68rem; color:var(--primary);
+      letter-spacing:.15em; text-transform:uppercase;
+      opacity:0; animation:fadeUp .6s ease .1s forwards;
+    }
+    .pill-dot { width:6px; height:6px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
+    /* name */
+    .name-word {
+      display:block;
+      font-size:clamp(3.2rem, 8.5vw, 6.5rem);
+      font-weight:900; letter-spacing:-.03em; line-height:.9;
+      opacity:0; animation:blurSlide .9s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .name-word:nth-child(1) { animation-delay:.2s; color:#fff; }
+    .name-word:nth-child(2) {
+      animation-delay:.35s;
+      background:linear-gradient(135deg,#fff,#bae6fd);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .name-word:nth-child(3) {
+      animation-delay:.5s;
+      background:linear-gradient(135deg,var(--primary),var(--cyan),var(--primary));
+      background-size:200% 200%;
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      animation: blurSlide .9s cubic-bezier(.16,1,.3,1) .5s forwards, shimmer 4s ease 1.5s infinite;
+      filter:drop-shadow(0 0 28px rgba(14,165,233,.45));
+    }
+    .hero-sub { margin-top:1.25rem; opacity:0; animation:fadeUp .7s ease .7s forwards; }
+    .hero-sub h2 { font-family:var(--mono); font-size:.95rem; color:var(--primary); font-weight:400; }
+    .hero-sub p  { font-family:var(--mono); font-size:.82rem; color:var(--muted); margin-top:.2rem; }
+    .hero-desc { margin-top:1rem; font-size:1rem; color:rgba(148,163,184,.85); line-height:1.75; max-width:480px; opacity:0; animation:fadeUp .7s ease .85s forwards; }
+    .hero-ctas { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.5rem; opacity:0; animation:fadeUp .7s ease 1s forwards; }
+    .btn-p {
+      display:inline-block; text-decoration:none; padding:.875rem 1.75rem; border-radius:999px;
+      background:var(--primary); color:#030d1a; font-weight:700; font-size:.875rem;
+      transition:transform .2s,box-shadow .2s,background .2s;
+      box-shadow:0 0 24px rgba(14,165,233,.35);
+    }
+    .btn-p:hover { transform:scale(1.05); box-shadow:0 0 42px rgba(14,165,233,.55); background:#38bdf8; }
+    .btn-o {
+      display:inline-block; text-decoration:none; padding:.875rem 1.75rem; border-radius:999px;
+      border:1px solid var(--border); background:rgba(6,15,32,.4); backdrop-filter:blur(8px);
+      color:var(--fg); font-weight:600; font-size:.875rem;
+      transition:transform .2s,border-color .2s,background .2s;
+    }
+    .btn-o:hover { transform:scale(1.05); border-color:rgba(14,165,233,.5); background:rgba(6,15,32,.85); }
+    .hero-socials { display:flex; gap:1rem; margin-top:1.75rem; opacity:0; animation:fadeUp .7s ease 1.15s forwards; }
+    .soc {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:44px; height:44px; border-radius:50%;
+      border:1px solid rgba(26,49,80,.6); color:var(--muted);
+      text-decoration:none; transition:color .2s,border-color .2s,background .2s,box-shadow .2s;
+    }
+    .soc:hover     { color:var(--primary); border-color:rgba(14,165,233,.4); background:rgba(14,165,233,.1); box-shadow:0 0 16px rgba(14,165,233,.3); }
+    .soc.wa:hover  { color:#34d399; border-color:rgba(52,211,153,.4); background:rgba(52,211,153,.08); box-shadow:0 0 16px rgba(52,211,153,.3); }
+    .soc svg { width:20px; height:20px; }
+    /* photo */
+    .photo-col { display:flex; align-items:center; justify-content:center; position:relative; opacity:0; animation:scaleIn 1.2s cubic-bezier(.16,1,.3,1) .4s forwards; }
+    .p-amb  { position:absolute; inset:0; background:rgba(14,165,233,.18); border-radius:50%; filter:blur(80px); transform:scale(.75); }
+    .p-amb2 { position:absolute; inset:1rem; background:rgba(34,211,238,.08); border-radius:50%; filter:blur(60px); animation:pulse 4s infinite; }
+    .p-r1   { position:absolute; width:490px; height:490px; border-radius:50%; border:1px solid rgba(14,165,233,.1); animation:spin 20s linear infinite; }
+    .p-r2   { position:absolute; width:430px; height:430px; border-radius:50%; border:1px solid rgba(34,211,238,.07); animation:spinRev 30s linear infinite; }
+    .pdot   { position:absolute; width:6px; height:6px; border-radius:50%; background:rgba(14,165,233,.7); box-shadow:0 0 8px var(--primary); }
+    .p-floater { position:relative; width:360px; height:360px; animation:float 6s ease-in-out infinite; cursor:default; flex-shrink:0; }
+    .p-floater:hover { animation-play-state:paused; }
+    .p-border { position:absolute; inset:-3px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--cyan),rgba(14,165,233,.4)); }
+    .p-blur   { position:absolute; inset:-3px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--cyan),rgba(14,165,233,.4)); filter:blur(2px); }
+    .p-glass  { position:absolute; inset:0; border-radius:50%; background:rgba(6,15,32,.2); backdrop-filter:blur(6px); }
+    .p-img    { position:absolute; inset:3px; border-radius:50%; overflow:hidden; }
+    .p-img img { width:100%; height:100%; object-fit:cover; object-position:top; }
+    .p-img-ov { position:absolute; inset:0; background:linear-gradient(to top,rgba(3,13,26,.15),transparent); }
+    .p-iglow  { position:absolute; inset:3px; border-radius:50%; box-shadow:inset 0 0 40px rgba(14,165,233,.12); pointer-events:none; }
+    .p-badge  {
+      position:absolute; bottom:-1rem; left:50%; animation:floatBadge 6s ease-in-out .5s infinite;
+      display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1.25rem;
+      border-radius:999px; background:rgba(6,15,32,.85); backdrop-filter:blur(12px);
+      border:1px solid rgba(14,165,233,.3); white-space:nowrap;
+      font-family:var(--mono); font-size:.68rem; color:var(--primary); font-weight:500; letter-spacing:.1em;
+    }
+    /* scroll indicator */
+    .scroll-ind { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; opacity:.65; transition:opacity .3s; }
+    .scroll-ind span { font-family:var(--mono); font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.3em; }
+    .scroll-line { width:1px; height:48px; background:linear-gradient(to bottom,var(--primary),transparent); transform-origin:top; animation:scrollPulse 1.5s ease-in-out infinite; }
+
+    /* ── ABOUT ── */
+    #about { position:relative; padding:7rem 0; overflow:hidden; }
+    .about-bg { position:absolute; top:50%; left:0; width:320px; height:320px; background:rgba(14,165,233,.07); border-radius:50%; filter:blur(120px); transform:translateY(-50%); pointer-events:none; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .tl { padding-left:2rem; position:relative; }
+    .tl::before { content:''; position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,var(--primary),rgba(14,165,233,.25),transparent); }
+    .tl-item { position:relative; padding-bottom:2.5rem; }
+    .tl-item:last-child { padding-bottom:0; }
+    .tl-dot { position:absolute; left:-2.375rem; top:.2rem; width:12px; height:12px; border-radius:50%; background:var(--primary); box-shadow:0 0 12px var(--primary); }
+    .tl-period { font-family:var(--mono); font-size:.65rem; color:var(--primary); text-transform:uppercase; letter-spacing:.2em; display:block; margin-bottom:.375rem; }
+    .tl-text { font-size:.975rem; color:var(--muted); line-height:1.75; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.25rem; }
+    .stat-c { border-radius:var(--radius); padding:1.25rem 1rem; text-align:center; transition:border-color .3s; }
+    .stat-c:hover { border-color:rgba(14,165,233,.4); }
+    .stat-v { font-size:1.875rem; font-weight:800; color:var(--primary); }
+    .stat-l { font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    .icard { border-radius:var(--radius); padding:1.5rem; margin-bottom:1rem; transition:border-color .3s; }
+    .icard:hover { border-color:rgba(14,165,233,.3); }
+    .icard h3 { font-size:.975rem; font-weight:700; margin-bottom:.5rem; }
+    .icard p  { font-size:.875rem; color:var(--muted); line-height:1.7; }
+
+    /* ── SKILLS ── */
+    #skills { position:relative; padding:7rem 0; overflow:hidden; }
+    .skills-bg { position:absolute; top:50%; right:0; width:380px; height:380px; background:rgba(34,211,238,.05); border-radius:50%; filter:blur(140px); transform:translateY(-50%); pointer-events:none; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .sk-card { border-radius:1.5rem; padding:2rem; transition:border-color .4s,box-shadow .4s,transform .3s; cursor:default; }
+    .sk-card:hover { transform:translateY(-4px); }
+    .sk-card.dev { background:linear-gradient(to bottom,rgba(14,165,233,.11),rgba(6,15,32,.85)); }
+    .sk-card.des { background:linear-gradient(to bottom,rgba(139,92,246,.11),rgba(6,15,32,.85)); }
+    .sk-card.pro { background:linear-gradient(to bottom,rgba(16,185,129,.11),rgba(6,15,32,.85)); }
+    .sk-card.dev:hover { border-color:rgba(14,165,233,.4); box-shadow:0 0 40px rgba(14,165,233,.07); }
+    .sk-card.des:hover { border-color:rgba(139,92,246,.4); box-shadow:0 0 40px rgba(139,92,246,.07); }
+    .sk-card.pro:hover { border-color:rgba(16,185,129,.4); box-shadow:0 0 40px rgba(16,185,129,.07); }
+    .sk-ico { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:.875rem; margin-bottom:1.5rem; }
+    .sk-ico.dev { background:rgba(14,165,233,.1); border:1px solid rgba(14,165,233,.2); }
+    .sk-ico.des { background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.2); }
+    .sk-ico.pro { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.2); }
+    .sk-ico svg { width:22px; height:22px; }
+    .sk-card h3 { font-size:1.075rem; font-weight:700; margin-bottom:1.5rem; }
+    .sk-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:.35rem; }
+    .sk-name { font-size:.83rem; font-weight:500; display:flex; align-items:center; gap:.4rem; }
+    .sk-badge { font-family:var(--mono); font-size:.58rem; background:rgba(14,165,233,.12); color:var(--primary); padding:.15rem .45rem; border-radius:999px; border:1px solid rgba(14,165,233,.3); }
+    .sk-pct { font-family:var(--mono); font-size:.68rem; color:var(--muted); }
+    .sk-bg { height:5px; border-radius:999px; background:rgba(148,163,184,.1); overflow:hidden; margin-bottom:1rem; }
+    .sk-fill { height:100%; border-radius:999px; width:0; transition:width 1.2s cubic-bezier(.22,1,.36,1); }
+    .sk-card.dev .sk-fill { background:linear-gradient(to right,var(--primary),var(--cyan)); }
+    .sk-card.des .sk-fill { background:linear-gradient(to right,#8b5cf6,#c084fc); }
+    .sk-card.pro .sk-fill { background:linear-gradient(to right,#10b981,#34d399); }
+
+    /* ── EXPERIENCE ── */
+    #experience { position:relative; padding:7rem 0; overflow:hidden; }
+    .exp-bg { position:absolute; bottom:0; left:33%; width:280px; height:280px; background:rgba(14,165,233,.05); border-radius:50%; filter:blur(100px); pointer-events:none; }
+    .exp-wrap { max-width:740px; margin:0 auto; position:relative; }
+    .exp-wrap::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,rgba(14,165,233,.5),rgba(14,165,233,.12),transparent); transform:translateX(-50%); }
+    .exp-item { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-bottom:3rem; }
+    .exp-item:last-child { margin-bottom:0; }
+    .exp-spacer { position:relative; }
+    .exp-dot { position:absolute; top:2.5rem; width:16px; height:16px; border-radius:50%; background:var(--primary); border:3px solid var(--bg); box-shadow:0 0 16px var(--primary); }
+    .exp-item:nth-child(odd)  .exp-dot { right:-1.5rem; transform:translateX(50%); }
+    .exp-item:nth-child(even) .exp-dot { left:-1.5rem; transform:translateX(-50%); }
+    .exp-item:nth-child(even) .exp-card-col { order:-1; }
+    .exp-card { border-radius:1rem; padding:1.75rem; transition:border-color .4s,box-shadow .4s; }
+    .exp-card:hover { border-color:rgba(14,165,233,.4); box-shadow:0 0 40px rgba(14,165,233,.06); }
+    .exp-head { display:flex; align-items:center; gap:.75rem; margin-bottom:.75rem; }
+    .exp-ico { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:.5rem; background:rgba(14,165,233,.1); border:1px solid rgba(14,165,233,.2); }
+    .exp-ico svg { width:16px; height:16px; color:var(--primary); }
+    .exp-co { font-size:1.075rem; font-weight:700; transition:color .2s; }
+    .exp-card:hover .exp-co { color:var(--primary); }
+    .exp-per { display:flex; align-items:center; gap:.35rem; font-family:var(--mono); font-size:.73rem; color:var(--muted); margin-bottom:1rem; }
+    .exp-per svg { width:13px; height:13px; }
+    .exp-desc { font-size:.875rem; color:var(--muted); line-height:1.75; margin-bottom:1.25rem; }
+    .exp-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .etag { font-family:var(--mono); font-size:.63rem; background:rgba(14,165,233,.07); color:var(--primary); padding:.25rem .7rem; border-radius:999px; border:1px solid rgba(14,165,233,.2); }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications { position:relative; padding:7rem 0; overflow:hidden; }
+    .cert-bg { position:absolute; top:0; right:25%; width:320px; height:320px; background:rgba(14,165,233,.05); border-radius:50%; filter:blur(120px); pointer-events:none; }
+    .certs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; max-width:960px; margin:0 auto; }
+    .cert-card { border-radius:1.5rem; padding:2rem; transition:border-color .4s,transform .3s,box-shadow .4s; cursor:default; }
+    .cert-card:hover { transform:translateY(-8px); }
+    .cert-card.bnsp  { background:linear-gradient(to bottom,rgba(251,191,36,.11),rgba(6,15,32,.85)); }
+    .cert-card.cisco { background:linear-gradient(to bottom,rgba(96,165,250,.11),rgba(6,15,32,.85)); }
+    .cert-card.pcap  { background:linear-gradient(to bottom,rgba(52,211,153,.11),rgba(6,15,32,.85)); }
+    .cert-card.bnsp:hover  { border-color:rgba(251,191,36,.4); box-shadow:0 0 40px rgba(251,191,36,.07); }
+    .cert-card.cisco:hover { border-color:rgba(96,165,250,.4); box-shadow:0 0 40px rgba(96,165,250,.07); }
+    .cert-card.pcap:hover  { border-color:rgba(52,211,153,.4); box-shadow:0 0 40px rgba(52,211,153,.07); }
+    .cert-ico { display:inline-flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:1rem; margin-bottom:1.5rem; background:rgba(6,15,32,.7); transition:transform .3s; }
+    .cert-card:hover .cert-ico { transform:scale(1.1); }
+    .cert-ico svg { width:28px; height:28px; }
+    .cert-ico.bnsp  { border:1px solid rgba(251,191,36,.2); }
+    .cert-ico.cisco { border:1px solid rgba(96,165,250,.2); }
+    .cert-ico.pcap  { border:1px solid rgba(52,211,153,.2); }
+    .cert-issuer { font-family:var(--mono); font-size:.63rem; color:var(--muted); text-transform:uppercase; letter-spacing:.2em; margin-bottom:.25rem; }
+    .cert-title  { font-size:1.15rem; font-weight:700; margin-bottom:.75rem; line-height:1.2; }
+    .cert-desc   { font-size:.85rem; color:var(--muted); line-height:1.7; }
+    .cert-badge  { display:flex; align-items:center; gap:.375rem; margin-top:1.25rem; }
+    .cert-bdot   { width:6px; height:6px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
+    .cert-badge span { font-family:var(--mono); font-size:.63rem; color:var(--primary); }
+
+    /* ── CONTACT ── */
+    #contact { position:relative; padding:7rem 0; overflow:hidden; }
+    .contact-bg { position:absolute; top:50%; left:50%; width:600px; height:400px; background:rgba(14,165,233,.05); border-radius:50%; filter:blur(150px); transform:translate(-50%,-50%); pointer-events:none; }
+    .contact-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; max-width:960px; margin:0 auto; }
+    .c-card { border-radius:1rem; padding:1.5rem; text-decoration:none; display:flex; flex-direction:column; gap:1rem; transition:border-color .3s,transform .25s,box-shadow .3s; }
+    .c-card:hover { transform:translateY(-8px); }
+    .c-card.em { border-color:rgba(14,165,233,.2); }
+    .c-card.wa { border-color:rgba(52,211,153,.2); }
+    .c-card.li { border-color:rgba(96,165,250,.2); }
+    .c-card.gh { border-color:rgba(148,163,184,.2); }
+    .c-card.em:hover { border-color:rgba(14,165,233,.5); box-shadow:0 0 30px rgba(14,165,233,.1); }
+    .c-card.wa:hover { border-color:rgba(52,211,153,.5); box-shadow:0 0 30px rgba(52,211,153,.1); }
+    .c-card.li:hover { border-color:rgba(96,165,250,.5); box-shadow:0 0 30px rgba(96,165,250,.1); }
+    .c-card.gh:hover { border-color:rgba(148,163,184,.3); box-shadow:0 0 30px rgba(255,255,255,.04); }
+    .c-ico { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:.75rem; background:rgba(6,15,32,.7); border:1px solid currentColor; opacity:.85; }
+    .c-ico svg { width:20px; height:20px; }
+    .c-ico.em { color:var(--primary); }
+    .c-ico.wa { color:#34d399; }
+    .c-ico.li { color:#60a5fa; }
+    .c-ico.gh { color:var(--fg); }
+    .c-label { font-family:var(--mono); font-size:.63rem; color:var(--muted); text-transform:uppercase; letter-spacing:.2em; margin-bottom:.25rem; }
+    .c-val   { font-size:.875rem; font-weight:600; color:var(--fg); word-break:break-all; }
+    .c-hint  { font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+    .c-arr   { align-self:flex-end; color:var(--muted); margin-top:auto; transition:color .2s; }
+    .c-card:hover .c-arr { color:var(--primary); }
+    .c-arr svg { width:14px; height:14px; }
+
+    /* ── FOOTER ── */
+    footer { border-top:1px solid rgba(26,49,80,.5); padding:3.5rem 0; position:relative; }
+    footer::before { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(14,165,233,.02),transparent); pointer-events:none; }
+    .foot-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem; }
+    .foot-logo { display:flex; align-items:center; gap:.5rem; font-family:var(--mono); font-size:1.4rem; font-weight:700; color:var(--primary); text-decoration:none; }
+    .foot-tag { font-size:.8rem; color:var(--muted); max-width:240px; margin-top:.375rem; }
+    .foot-nav { display:flex; flex-wrap:wrap; gap:1.5rem; list-style:none; }
+    .foot-nav a { font-size:.875rem; color:var(--muted); text-decoration:none; transition:color .2s; }
+    .foot-nav a:hover { color:var(--primary); }
+    .foot-socials { display:flex; gap:.875rem; }
+    .foot-copy { text-align:center; font-family:var(--mono); font-size:.68rem; color:rgba(148,163,184,.45); margin-top:3rem; padding-top:2rem; border-top:1px solid rgba(26,49,80,.3); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .skills-grid { grid-template-columns:1fr 1fr; }
+      .certs-grid  { grid-template-columns:1fr 1fr; }
+      .contact-grid{ grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px){
+      .hero-grid   { grid-template-columns:1fr; }
+      .photo-col   { display:none; }
+      .about-grid  { grid-template-columns:1fr; }
+      .skills-grid { grid-template-columns:1fr; }
+      .exp-wrap::before { display:none; }
+      .exp-item    { grid-template-columns:1fr; gap:1rem; }
+      .exp-spacer  { display:none; }
+      .certs-grid  { grid-template-columns:1fr; }
+      .contact-grid{ grid-template-columns:1fr 1fr; }
+      .foot-inner  { flex-direction:column; text-align:center; align-items:center; }
+      .nav-links   { display:none; }
+      .hamburger   { display:flex; }
+    }
+    @media(max-width:480px){ .contact-grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">ADP <span class="dot"></span></a>
+      <nav><ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div id="mob-menu">
+  <button class="mob-close" id="mob-close">&times;</button>
+  <a href="#"               onclick="closeMob()">Home</a>
+  <a href="#about"          onclick="closeMob()">About</a>
+  <a href="#skills"         onclick="closeMob()">Skills</a>
+  <a href="#experience"     onclick="closeMob()">Experience</a>
+  <a href="#certifications" onclick="closeMob()">Certifications</a>
+  <a href="#contact"        onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left -->
+      <div>
+        <div class="pill"><span class="pill-dot"></span>Informatics Engineering Graduate</div>
+        <div style="margin-top:1.25rem">
+          <span class="name-word">Agung</span>
+          <span class="name-word">Dwi</span>
+          <span class="name-word">Prastyo</span>
+        </div>
+        <div class="hero-sub">
+          <h2>Bridging Code and Creativity</h2>
+          <p>Web Developer&nbsp;•&nbsp;Program Analyst&nbsp;•&nbsp;Graphic Designer</p>
+        </div>
+        <p class="hero-desc">Informatics Engineering graduate combining analytical thinking, system logic, and visual creativity to build meaningful digital experiences.</p>
+        <div class="hero-ctas">
+          <a href="#skills"  class="btn-p">View Projects</a>
+          <a href="#contact" class="btn-o">Contact Me</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/AgungDwiPrastya" target="_blank" rel="noopener" class="soc" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/agung-dwi-prastya-427478270" target="_blank" rel="noopener" class="soc" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://wa.link/urtz3v" target="_blank" rel="noopener" class="soc wa" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Right: photo -->
+      <div class="photo-col">
+        <div class="p-amb"></div>
+        <div class="p-amb2"></div>
+        <div class="p-r1"></div>
+        <div class="p-r2"></div>
+        <div class="pdot" style="top:18%;left:3%;animation:dotFloat 2.3s ease-in-out infinite"></div>
+        <div class="pdot" style="top:55%;left:2%;animation:dotFloat 2.8s ease-in-out .3s infinite"></div>
+        <div class="pdot" style="top:72%;left:7%;animation:dotFloat 3.1s ease-in-out .6s infinite"></div>
+        <div class="pdot" style="top:22%;right:3%;animation:dotFloat 2.6s ease-in-out .9s infinite"></div>
+        <div class="pdot" style="top:60%;right:2%;animation:dotFloat 2.4s ease-in-out 1.2s infinite"></div>
+        <div class="pdot" style="top:44%;right:6%;animation:dotFloat 3s ease-in-out 1.5s infinite"></div>
+        <div class="p-floater">
+          <div class="p-blur"></div>
+          <div class="p-border"></div>
+          <div class="p-glass"></div>
+          <div class="p-img">
+            <img src="porto.jpg" alt="Agung Dwi Prastyo" />
+            <div class="p-img-ov"></div>
+          </div>
+          <div class="p-iglow"></div>
+          <div class="p-badge"><span class="dot" style="width:6px;height:6px"></span>Available for hire</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind" id="scroll-ind">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">About Me</span>
+      <h2 class="section-title">The Story Behind the Work</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="tl">
+          <div class="tl-item"><div class="tl-dot"></div><span class="tl-period">Origins</span><p class="tl-text">My professional journey began in the garment industry, where precision, layout structure, and visual detail became my foundation.</p></div>
+          <div class="tl-item"><div class="tl-dot"></div><span class="tl-period">Pivot</span><p class="tl-text">Later, I pursued Informatics Engineering to understand how creativity and technology can work together to build impactful digital solutions.</p></div>
+          <div class="tl-item"><div class="tl-dot"></div><span class="tl-period">Today</span><p class="tl-text">Today, I combine technical problem-solving with creative thinking to deliver experiences that are both functional and visually engaging.</p></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="stats-row">
+          <div class="stat-c glass"><div class="stat-v">5+</div><div class="stat-l">Years Experience</div></div>
+          <div class="stat-c glass"><div class="stat-v">2</div><div class="stat-l">Industries</div></div>
+          <div class="stat-c glass"><div class="stat-v">3</div><div class="stat-l">Skill Domains</div></div>
+        </div>
+        <div class="icard glass"><h3>What sets me apart</h3><p>A rare hybrid of engineering rigor and creative intuition — factory floors, color consulting, and full-stack web solutions. This cross-domain experience isn't a gap in focus. It's the edge.</p></div>
+        <div class="icard glass"><h3>Informatics Engineering Graduate</h3><p>Certified in Python (PCAP), Network Security (Cisco), and Program Analysis (BNSP) — a technical foundation built for the full lifecycle of digital products.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Capabilities</span>
+      <h2 class="section-title">Skills &amp; Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="sk-card glass dev reveal">
+        <div class="sk-ico dev"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Development</h3>
+        <div><div class="sk-row"><span class="sk-name">HTML</span><span class="sk-pct">92%</span></div><div class="sk-bg"><div class="sk-fill" data-w="92"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">CSS</span><span class="sk-pct">88%</span></div><div class="sk-bg"><div class="sk-fill" data-w="88"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">JavaScript</span><span class="sk-pct">80%</span></div><div class="sk-bg"><div class="sk-fill" data-w="80"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Python <span class="sk-badge">PCAP</span></span><span class="sk-pct">75%</span></div><div class="sk-bg"><div class="sk-fill" data-w="75"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Cisco Networking</span><span class="sk-pct">70%</span></div><div class="sk-bg"><div class="sk-fill" data-w="70"></div></div></div>
+      </div>
+      <div class="sk-card glass des reveal" style="transition-delay:.1s">
+        <div class="sk-ico des"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+        <h3>Creative Design</h3>
+        <div><div class="sk-row"><span class="sk-name">CorelDRAW</span><span class="sk-pct">90%</span></div><div class="sk-bg"><div class="sk-fill" data-w="90"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Layout Design</span><span class="sk-pct">95%</span></div><div class="sk-bg"><div class="sk-fill" data-w="95"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Master Pattern Design</span><span class="sk-pct">92%</span></div><div class="sk-bg"><div class="sk-fill" data-w="92"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Color Consulting</span><span class="sk-pct">94%</span></div><div class="sk-bg"><div class="sk-fill" data-w="94"></div></div></div>
+      </div>
+      <div class="sk-card glass pro reveal" style="transition-delay:.2s">
+        <div class="sk-ico pro"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3>Professional Skills</h3>
+        <div><div class="sk-row"><span class="sk-name">Analytical Thinking</span><span class="sk-pct">95%</span></div><div class="sk-bg"><div class="sk-fill" data-w="95"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Time Management</span><span class="sk-pct">88%</span></div><div class="sk-bg"><div class="sk-fill" data-w="88"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Team Collaboration</span><span class="sk-pct">90%</span></div><div class="sk-bg"><div class="sk-fill" data-w="90"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Communication</span><span class="sk-pct">87%</span></div><div class="sk-bg"><div class="sk-fill" data-w="87"></div></div></div>
+        <div><div class="sk-row"><span class="sk-name">Problem Solving</span><span class="sk-pct">93%</span></div><div class="sk-bg"><div class="sk-fill" data-w="93"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Work History</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="exp-wrap">
+      <div class="exp-item">
+        <div class="exp-card-col reveal-left">
+          <div class="exp-card glass">
+            <div class="exp-head"><div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3 class="exp-co">PT Nipsea Paint</h3></div>
+            <div class="exp-per"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2021 – 2026</div>
+            <p class="exp-desc">Started from machine internship responsibilities and evolved into a trusted color consultant helping hundreds of customers discover personalized and aesthetic home color solutions.</p>
+            <div class="exp-tags"><span class="etag">Color Consulting</span><span class="etag">Customer Experience</span><span class="etag">Product Knowledge</span></div>
+          </div>
+        </div>
+        <div class="exp-spacer"><div class="exp-dot"></div></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-spacer"><div class="exp-dot"></div></div>
+        <div class="exp-card-col reveal-right">
+          <div class="exp-card glass">
+            <div class="exp-head"><div class="exp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3 class="exp-co">PT Regarsport</h3></div>
+            <div class="exp-per"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2020 – 2022</div>
+            <p class="exp-desc">Handled precision-based layout and production pattern design with strong attention to detail for large-scale garment manufacturing workflows.</p>
+            <div class="exp-tags"><span class="etag">Pattern Design</span><span class="etag">Layout Systems</span><span class="etag">Quality Control</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="cert-bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Credentials</span>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card glass bnsp reveal">
+        <div class="cert-ico bnsp"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="cert-issuer">BNSP</div>
+        <div class="cert-title">Program Analyst</div>
+        <p class="cert-desc">National certification for professional competency in software and system program analysis.</p>
+        <div class="cert-badge"><div class="cert-bdot"></div><span>Verified</span></div>
+      </div>
+      <div class="cert-card glass cisco reveal" style="transition-delay:.12s">
+        <div class="cert-ico cisco"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="cert-issuer">Cisco</div>
+        <div class="cert-title">Network Security</div>
+        <p class="cert-desc">Cisco-certified proficiency in network infrastructure and security protocols for enterprise environments.</p>
+        <div class="cert-badge"><div class="cert-bdot"></div><span>Verified</span></div>
+      </div>
+      <div class="cert-card glass pcap reveal" style="transition-delay:.24s">
+        <div class="cert-ico pcap"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="cert-issuer">Python Institute</div>
+        <div class="cert-title">PCAP Certification</div>
+        <p class="cert-desc">Certified Associate in Python Programming — demonstrates proficiency in Python fundamentals and OOP.</p>
+        <div class="cert-badge"><div class="cert-bdot"></div><span>Verified</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact</h2>
+      <p style="margin-top:1.25rem;color:var(--muted);max-width:500px;margin-inline:auto;font-size:1.05rem;line-height:1.7">Let's create meaningful digital experiences through technology and creativity.</p>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:Agungdwiprastya877@gmail.com" class="c-card glass em reveal">
+        <div class="c-ico em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="c-label">Email</div><div class="c-val">Agungdwiprastya877@gmail.com</div><div class="c-hint">Send a direct message</div></div>
+        <div class="c-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+      </a>
+      <a href="https://wa.link/urtz3v" target="_blank" rel="noopener" class="c-card glass wa reveal" style="transition-delay:.08s">
+        <div class="c-ico wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div><div class="c-label">WhatsApp</div><div class="c-val">wa.link/urtz3v</div><div class="c-hint">Quick chat anytime</div></div>
+        <div class="c-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+      </a>
+      <a href="https://www.linkedin.com/in/agung-dwi-prastya-427478270" target="_blank" rel="noopener" class="c-card glass li reveal" style="transition-delay:.16s">
+        <div class="c-ico li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div><div class="c-label">LinkedIn</div><div class="c-val">agung-dwi-prastya</div><div class="c-hint">Connect professionally</div></div>
+        <div class="c-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+      </a>
+      <a href="https://github.com/AgungDwiPrastya" target="_blank" rel="noopener" class="c-card glass gh reveal" style="transition-delay:.24s">
+        <div class="c-ico gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+        <div><div class="c-label">GitHub</div><div class="c-val">AgungDwiPrastya</div><div class="c-hint">View my code</div></div>
+        <div class="c-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div>
+        <a href="#" class="foot-logo">ADP <span class="dot"></span></a>
+        <p class="foot-tag">Informatics Engineering Graduate — bridging code and creativity since day one.</p>
+      </div>
+      <ul class="foot-nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="foot-socials">
+        <a href="mailto:Agungdwiprastya877@gmail.com" class="soc" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="https://wa.link/urtz3v" target="_blank" rel="noopener" class="soc wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="https://www.linkedin.com/in/agung-dwi-prastya-427478270" target="_blank" rel="noopener" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/AgungDwiPrastya" target="_blank" rel="noopener" class="soc" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-copy">&copy; <span id="yr"></span> Agung Dwi Prastyo. Crafted with precision and purpose.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Navbar scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), {passive:true});
+
+  // Mobile menu
+  const mob = document.getElementById('mob-menu');
+  document.getElementById('hbg').onclick      = () => mob.classList.add('open');
+  document.getElementById('mob-close').onclick = () => mob.classList.remove('open');
+  function closeMob() { mob.classList.remove('open'); }
+
+  // Scroll indicator fade
+  const si = document.getElementById('scroll-ind');
+  window.addEventListener('scroll', () => { si.style.opacity = Math.max(0, 1 - scrollY / 350) * .65; }, {passive:true});
+
+  // Intersection observer — reveal + skill bars
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.sk-fill[data-w]').forEach(b => { b.style.width = b.dataset.w + '%'; });
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+</script>
+</body>
 </html>
