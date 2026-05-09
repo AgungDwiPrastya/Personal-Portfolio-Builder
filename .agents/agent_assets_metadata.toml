@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "vTTOmGM8tx3zKgwkLQpmf"
+uri = "file://artifacts/portfolio/public/hero-orb.png"
+type = "image"
+title = "Abstract futuristic glowing cyan sphere"

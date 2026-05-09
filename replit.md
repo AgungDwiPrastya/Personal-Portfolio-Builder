@@ -1,36 +1,49 @@
-# [Project name]
+# Agung Dwi Prastyo — Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A premium personal portfolio website for Agung Dwi Prastyo — a cinematic dark-mode single-page app showcasing his hybrid skills across web development, program analysis, and graphic design.
 
 ## Run & Operate
 
+- `pnpm --filter @workspace/portfolio run dev` — run the portfolio (port auto-assigned)
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS v4
+- Animations: Framer Motion
+- Icons: Lucide React + react-icons/si
+- Fonts: Outfit (sans) + Space Mono (mono) via Google Fonts
+- API: Express 5 (shared api-server)
+- DB: PostgreSQL + Drizzle ORM (not used by portfolio)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Portfolio source: `artifacts/portfolio/src/`
+  - `pages/Home.tsx` — page orchestrator with loading animation
+  - `components/Navbar.tsx` — sticky glass navbar with mobile menu
+  - `components/Hero.tsx` — cinematic hero with parallax
+  - `components/About.tsx` — storytelling timeline section
+  - `components/Skills.tsx` — 3-category skill cards with animated progress bars
+  - `components/Experience.tsx` — alternating vertical timeline
+  - `components/Certifications.tsx` — lift-on-hover cert cards
+  - `components/Contact.tsx` — 4-column contact link cards
+  - `components/Footer.tsx` — branded footer with social links
+  - `index.css` — full dark theme (deep navy/black + electric blue palette)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Presentation-first: no backend needed — all content is static data inside components
+- Dark mode forced on mount via `document.documentElement.classList.add("dark")` in App.tsx
+- Google Fonts import is placed as the very first line in index.css (required by PostCSS)
+- `SiLinkedin` does not exist in react-icons@5 — use `Linkedin` from lucide-react instead
+- Loading animation uses AnimatePresence + setTimeout(800ms) for a cinematic intro
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A full premium personal portfolio with: cinematic hero, storytelling about section, interactive skill cards with animated progress bars, alternating experience timeline, glassmorphism certification cards, and a contact section — all with Framer Motion scroll-triggered animations.
 
 ## User preferences
 
@@ -38,7 +51,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `react-icons@5` does not export `SiLinkedin` — use `Linkedin` from `lucide-react`
+- Google Fonts `@import url(...)` must be the FIRST line of index.css — before `@import "tailwindcss"`
+- Do not run `pnpm dev` at workspace root — use `restart_workflow` instead
 
 ## Pointers
 

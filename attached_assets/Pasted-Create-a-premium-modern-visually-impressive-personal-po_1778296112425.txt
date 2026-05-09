@@ -1,0 +1,277 @@
+Create a premium, modern, visually impressive personal portfolio website using React + Tailwind CSS with smooth animations and a luxurious UI aesthetic.
+
+The portfolio should feel like a high-end tech designer/developer website similar to:
+
+* Apple-inspired minimalism
+* Stripe-level smoothness
+* Linear.app modern UI
+* Premium SaaS landing page aesthetics
+
+The website owner is:
+
+Name: Agung Dwi Prastyo
+Profession: Informatics Engineering Graduate
+Specialization: Hybrid Professional — Web Development, Program Analysis, Graphic Design, Layout Design, and Product Consulting
+
+The main goal of this portfolio is:
+
+* Instantly impress recruiters and clients
+* Showcase hybrid skills between technology and creativity
+* Create a strong first impression within the first 5 seconds
+* Look premium, modern, elegant, and professional
+* Make visitors immediately understand my value and expertise
+
+========================================
+GENERAL DESIGN DIRECTION
+========================
+
+Style:
+
+* Premium modern portfolio
+* Futuristic but professional
+* Elegant dark mode UI
+* Minimalistic layout with cinematic feel
+* Clean typography
+* Glassmorphism + soft gradients
+* Smooth scroll animations
+* High-end visual hierarchy
+* Interactive hover effects
+* Responsive on desktop, tablet, and mobile
+
+Color Palette:
+
+* Deep navy blue
+* Black/dark background
+* Electric blue accent
+* Soft cyan glow
+* White typography
+* Subtle gradient overlays
+
+Visual Effects:
+
+* Glow effects
+* Blur glass cards
+* Floating gradient orbs
+* Smooth fade-in animations
+* Mouse hover interactions
+* Modern transitions
+* Animated background particles
+* Premium loading animation
+
+Typography:
+
+* Large bold hero typography
+* Modern sans-serif font
+* Strong spacing and readability
+
+Use Framer Motion animations throughout the website.
+
+========================================
+WEBSITE STRUCTURE
+=================
+
+Sticky Navbar:
+
+* Transparent glass effect
+* Smooth scrolling navigation
+* Menu items:
+
+  * Home
+  * About
+  * Experience
+  * Skills
+  * Certifications
+  * Contact
+
+Add:
+
+* Animated hover underline
+* Mobile hamburger menu
+* Smooth transitions
+
+========================================
+HERO SECTION
+============
+
+The hero section must feel cinematic and instantly attractive.
+
+Layout:
+
+* Split screen layout
+* Left side = text content
+* Right side = premium profile image or 3D visual placeholder
+
+Add:
+
+* Animated gradient background
+* Floating glowing elements
+* Dynamic entrance animations
+
+Headline:
+“Bridging Code and Creativity”
+
+Sub-headline:
+Web Developer • Program Analyst • Graphic Designer
+
+Description:
+“Informatics Engineering graduate with expertise in combining analytical thinking, system logic, and visual creativity to build meaningful digital experiences.”
+
+CTA Buttons:
+
+* View Projects
+* Contact Me
+
+Add:
+
+* Scroll indicator animation
+* Social media icons
+* Glassmorphism button effects
+
+========================================
+ABOUT ME SECTION
+================
+
+Create a storytelling-style section with premium layout design.
+
+Content:
+
+“My professional journey began in the garment industry, where precision, layout structure, and visual detail became my foundation. Later, I pursued Informatics Engineering to understand how creativity and technology can work together to build impactful digital solutions.
+
+Today, I combine technical problem-solving with creative thinking to deliver experiences that are both functional and visually engaging.”
+
+Design:
+
+* Split layout
+* Timeline accent
+* Floating cards
+* Smooth reveal animation
+
+========================================
+SKILLS SECTION
+==============
+
+Create premium interactive skill cards in 3 categories.
+
+1. Development
+
+* HTML
+* CSS
+* JavaScript
+* Python (PCAP Certified)
+* Cisco Networking
+
+2. Creative Design
+
+* CorelDRAW
+* Layout Design
+* Master Pattern Design
+* Color Consulting
+
+3. Professional Skills
+
+* Analytical Thinking
+* Time Management
+* Team Collaboration
+* Communication
+* Problem Solving
+
+Design Requirements:
+
+* Neon glowing cards
+* Hover animations
+* Animated progress indicators
+* Modern icons
+* Glassmorphism effect
+
+========================================
+EXPERIENCE SECTION
+==================
+
+Create a modern vertical timeline with premium animations.
+
+Experience 1:
+PT Nipsea Paint (2021–2026)
+
+Description:
+“Started from machine internship responsibilities and evolved into a trusted color consultant helping hundreds of customers discover personalized and aesthetic home color solutions.”
+
+Experience 2:
+PT Regarsport (2020–2022)
+
+Description:
+“Handled precision-based layout and production pattern design with strong attention to detail for large-scale garment manufacturing workflows.”
+
+Design:
+
+* Animated timeline
+* Premium cards
+* Glow effect on hover
+* Smooth scroll reveal
+
+========================================
+CERTIFICATIONS SECTION
+======================
+
+Display modern certification cards with logo placeholders.
+
+Certifications:
+
+* BNSP — Program Analyst
+* Cisco — Network Security
+* Python Institute — PCAP Certification
+
+Add:
+
+* Hover lift animation
+* Glassmorphism design
+* Modern badge styling
+
+========================================
+CONTACT SECTION
+===============
+
+Create a premium contact section with:
+
+* Clickable Email
+* WhatsApp button
+* LinkedIn placeholder
+* GitHub placeholder
+
+Closing statement:
+“Let’s create meaningful digital experiences through technology and creativity.”
+
+Add:
+
+* Modern footer
+* Social icons
+* Animated glow background
+
+========================================
+TECHNICAL REQUIREMENTS
+======================
+
+Use:
+
+* React
+* Tailwind CSS
+* Framer Motion
+* Lucide React icons
+
+Ensure:
+
+* Fully responsive
+* Smooth animations
+* Clean component structure
+* Professional code organization
+* Optimized performance
+* Premium visual experience
+
+Add:
+
+* Smooth scrolling
+* Animated section transitions
+* Modern loading animation
+* Interactive hover effects
+* Dynamic UI feel
+
+The final result should feel like a premium personal brand website for a high-end creative developer and IT professional.
